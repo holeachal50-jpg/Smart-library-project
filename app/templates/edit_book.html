@@ -1,0 +1,37 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Book - Smart Library</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary px-4">
+    <span class="navbar-brand mb-0 h1">Smart library</span>
+</nav>
+
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+        <div class="card-body">
+            <h4 class="card-title text-primary mb-4">Edit Book Details</h4>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Book Title</label>
+                    <input type="text" name="title" class="form-control" value="{{ book.title }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Author Name</label>
+                    <input type="text" name="author" class="form-control" value="{{ book.author }}" required>
+                </div>
+                <button type="submit" class="btn btn-success">Update Book</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart library management system</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  </head>
+  <body>
+    
+    <nav class="navbar navbar-expand-lg navbar -dark bg-primary shadow-sm">
+  <div class="container">
+    <a class = "navbar-brand fw-bold" href="/">Smart library</a>
+    
+        <a href="/admin/" class="btn btn-light btn-sm fw-semibold">Admin Panel</a>
+    </div>
+   </div>
+</nav>
+<div class="container mt-5">
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 text-primary fw-bold">Add New Book</h5>
+    </div>
+    <div class="card-body">
+         <div class="card-body">
+    <form method="POST" class="row g-3">
+        {% csrf_token %}
+        <div class="col-md-5">
+            <input type="text" name="title" class="form-control" placeholder="Enter Book Title" required>
+        </div>
+        <div class="col-md-5">
+            <input type="text" name="author" class="form-control" placeholder="Enter Author Name" required>
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-primary fw-semibold">+ Add Book</button>
+        </div>
+    </form>
+</div>
+    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+        <h4 class="mb-0 text-primary fw-bold">Library Books</h4>
+        <span class ="badge bg-secondary">Total Books: {{ books.count }}</span>
+    </div>
+    </div class="card-body">
+        <div class="table table-responsive">
+          {% include 'index.html' %}
+            </div>
+          </div>
+        </div>
+      </div>
+        <script src="https://jsdelivr.net"></script>
+      </body>
+      </html>
+     
